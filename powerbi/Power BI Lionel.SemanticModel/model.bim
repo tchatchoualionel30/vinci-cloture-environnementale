@@ -1,0 +1,544 @@
+{
+  "name": "Model",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "fr-FR",
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "dataAccessOptions": {},
+    "tables": [
+      {
+        "name": "Chantiers",
+        "lineageTag": "434b55c0-277f-55c9-8686-f52bc33dd8f7",
+        "columns": [
+          {
+            "name": "ID chantier",
+            "dataType": "string",
+            "sourceColumn": "ID chantier",
+            "summarizeBy": "none",
+            "lineageTag": "70923b34-40ae-5467-87b2-038d36cae88f"
+          },
+          {
+            "name": "Chantier",
+            "dataType": "string",
+            "sourceColumn": "Chantier",
+            "summarizeBy": "none",
+            "lineageTag": "cdcb36c6-b613-56b8-8b85-4289b7d1372e"
+          },
+          {
+            "name": "Région",
+            "dataType": "string",
+            "sourceColumn": "Région",
+            "summarizeBy": "none",
+            "lineageTag": "c9bfe388-868f-5b2c-b7c7-b4f1f5d86081"
+          },
+          {
+            "name": "Responsable",
+            "dataType": "string",
+            "sourceColumn": "Responsable",
+            "summarizeBy": "none",
+            "lineageTag": "a2d7a9d0-bcb0-5c60-a29d-9a97ad60056b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Chantiers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"ID chantier\" = nullable text, #\"Chantier\" = nullable text, #\"Région\" = nullable text, #\"Responsable\" = nullable text], {",
+                "        {\"CH01\", \"Atlas\", \"Île-de-France\", \"Référent Atlas\"},",
+                "        {\"CH02\", \"Belvédère\", \"Île-de-France\", \"Référent Belvédère\"},",
+                "        {\"CH03\", \"Canal Nord\", \"Île-de-France\", \"Référent Canal Nord\"},",
+                "        {\"CH04\", \"Darse\", \"Ouest\", \"Référent Darse\"},",
+                "        {\"CH05\", \"Estuaire\", \"Ouest\", \"Référent Estuaire\"},",
+                "        {\"CH06\", \"Falaises\", \"Ouest\", \"Référent Falaises\"},",
+                "        {\"CH07\", \"Grand Parc\", \"Sud\", \"Référent Grand Parc\"},",
+                "        {\"CH08\", \"Horizon\", \"Sud\", \"Référent Horizon\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Périodes",
+        "lineageTag": "77d625ed-83df-57e0-8a55-5dda52d08a96",
+        "columns": [
+          {
+            "name": "Mois",
+            "dataType": "string",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none",
+            "lineageTag": "94e6cc1f-547c-55c7-8acf-4ec4e2ea3ee7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Périodes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Mois\" = nullable text], {",
+                "        {\"2026-08\"},",
+                "        {\"2026-09\"},",
+                "        {\"2026-10\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Suivi",
+        "lineageTag": "bec893b3-674f-5bb1-be52-f3f88a2172ca",
+        "columns": [
+          {
+            "name": "Mois",
+            "dataType": "string",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none",
+            "lineageTag": "3dec091e-1a17-54ad-a4ba-a037ce88b890"
+          },
+          {
+            "name": "ID chantier",
+            "dataType": "string",
+            "sourceColumn": "ID chantier",
+            "summarizeBy": "none",
+            "lineageTag": "982c8416-7492-5287-8ba3-06254273c9b8"
+          },
+          {
+            "name": "Échéance",
+            "dataType": "string",
+            "sourceColumn": "Échéance",
+            "summarizeBy": "none",
+            "lineageTag": "f3a39c3d-35c1-5da4-bcaa-8ac731057d76"
+          },
+          {
+            "name": "Version retenue",
+            "dataType": "int64",
+            "sourceColumn": "Version retenue",
+            "summarizeBy": "none",
+            "lineageTag": "ddf29e0c-2932-53c0-96ec-aa03b3d6dda9"
+          },
+          {
+            "name": "Première réception",
+            "dataType": "string",
+            "sourceColumn": "Première réception",
+            "summarizeBy": "none",
+            "lineageTag": "ad29cb67-13cc-53b8-a247-ef552864e02e"
+          },
+          {
+            "name": "Statut",
+            "dataType": "string",
+            "sourceColumn": "Statut",
+            "summarizeBy": "none",
+            "lineageTag": "658d81fe-0ae9-52c3-ae8c-43a320d4ae5b"
+          },
+          {
+            "name": "Anomalie",
+            "dataType": "string",
+            "sourceColumn": "Anomalie",
+            "summarizeBy": "none",
+            "lineageTag": "76816e19-0975-589b-91a0-ba57fd08979a"
+          },
+          {
+            "name": "CO2e kg",
+            "dataType": "double",
+            "sourceColumn": "CO2e kg",
+            "summarizeBy": "none",
+            "lineageTag": "6ab7cc14-6e24-585f-a0ae-42b8d9975ac4"
+          },
+          {
+            "name": "Budget comparable kg",
+            "dataType": "int64",
+            "sourceColumn": "Budget comparable kg",
+            "summarizeBy": "none",
+            "lineageTag": "afc95de0-cfc8-5fb3-8666-d72edc55fa35"
+          },
+          {
+            "name": "Déchets kg",
+            "dataType": "int64",
+            "sourceColumn": "Déchets kg",
+            "summarizeBy": "none",
+            "lineageTag": "b05a5f8b-b879-513b-b43a-01066a6d029e"
+          },
+          {
+            "name": "Valorisés kg",
+            "dataType": "int64",
+            "sourceColumn": "Valorisés kg",
+            "summarizeBy": "none",
+            "lineageTag": "22bb8807-d2cb-5f5b-b4a6-fb5ebfd3ecc7"
+          },
+          {
+            "name": "Mois de clôture",
+            "dataType": "boolean",
+            "sourceColumn": "Mois de clôture",
+            "summarizeBy": "none",
+            "lineageTag": "db149c0d-bc25-5703-9c56-be8a519ec59a"
+          },
+          {
+            "name": "Dépôt à temps",
+            "dataType": "int64",
+            "sourceColumn": "Dépôt à temps",
+            "summarizeBy": "none",
+            "lineageTag": "d724e6cd-fbbd-55a7-b2c9-9c7030587d1c"
+          },
+          {
+            "name": "Retard",
+            "dataType": "int64",
+            "sourceColumn": "Retard",
+            "summarizeBy": "none",
+            "lineageTag": "9631dd5b-f1b3-5da5-a400-05331b9a2e82"
+          },
+          {
+            "name": "Action",
+            "dataType": "string",
+            "sourceColumn": "Action",
+            "summarizeBy": "none",
+            "lineageTag": "28b5ec35-7741-5b93-b25a-92b235506bd8"
+          },
+          {
+            "name": "Priorité",
+            "dataType": "int64",
+            "sourceColumn": "Priorité",
+            "summarizeBy": "none",
+            "lineageTag": "d8ec985c-3cd1-57dd-b3df-fdbd802edb56"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Suivi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Mois\" = nullable text, #\"ID chantier\" = nullable text, #\"Échéance\" = nullable text, #\"Version retenue\" = nullable number, #\"Première réception\" = nullable text, #\"Statut\" = nullable text, #\"Anomalie\" = nullable text, #\"CO2e kg\" = nullable number, #\"Budget comparable kg\" = nullable number, #\"Déchets kg\" = nullable number, #\"Valorisés kg\" = nullable number, #\"Mois de clôture\" = nullable logical, #\"Dépôt à temps\" = nullable number, #\"Retard\" = nullable number, #\"Action\" = nullable text, #\"Priorité\" = nullable number], {",
+                "        {\"2026-08\", \"CH01\", \"2026-09-04\", 1, \"2026-09-02\", \"Exploitable\", null, 10400.0, 12000, 90000, 68000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH02\", \"2026-09-04\", 1, \"2026-09-02\", \"Exploitable\", null, 13250.0, 14000, 62000, 41000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH03\", \"2026-09-04\", 1, \"2026-09-03\", \"Exploitable\", null, 7700.0, 10000, 40000, 31000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH04\", \"2026-09-04\", 1, \"2026-09-03\", \"Exploitable\", null, 5900.0, 7000, 25000, 16000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH05\", \"2026-09-04\", 1, \"2026-09-04\", \"Exploitable\", null, 8950.0, 9000, 42000, 30000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH06\", \"2026-09-04\", 1, \"2026-09-04\", \"Exploitable\", null, 7050.0, 8000, 32000, 22000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH07\", \"2026-09-04\", 1, \"2026-09-04\", \"Exploitable\", null, 9150.0, 10000, 35000, 24000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-08\", \"CH08\", \"2026-09-04\", 1, \"2026-09-05\", \"Exploitable\", null, 8350.0, 9000, 30000, 17300, false, 0, 1, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH02\", \"2026-10-05\", 1, \"2026-10-03\", \"Exploitable\", null, 14500.0, 14000, 69000, 44000, false, 1, 0, \"Analyser le dépassement\", 3},",
+                "        {\"2026-09\", \"CH05\", \"2026-10-05\", 1, \"2026-10-04\", \"Exploitable\", null, 9500.0, 9000, 46000, 35000, false, 1, 0, \"Analyser le dépassement\", 3},",
+                "        {\"2026-09\", \"CH01\", \"2026-10-05\", 1, \"2026-10-02\", \"Exploitable\", null, 10660.0, 12000, 94000, 72000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH03\", \"2026-10-05\", 1, \"2026-10-03\", \"Exploitable\", null, 8600.0, 10000, 43000, 33000, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH04\", \"2026-10-05\", 1, \"2026-10-04\", \"Exploitable\", null, 6450.0, 7000, 28000, 16900, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH06\", \"2026-10-05\", 1, \"2026-10-04\", \"Exploitable\", null, 7575.0, 8000, 32000, 22500, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH07\", \"2026-10-05\", 1, \"2026-10-05\", \"Exploitable\", null, 9670.0, 10000, 38000, 25500, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-09\", \"CH08\", \"2026-10-05\", 1, \"2026-10-05\", \"Exploitable\", null, 8635.0, 9000, 31000, 18100, false, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-10\", \"CH08\", \"2026-11-05\", null, null, \"Non reçu\", null, null, null, null, null, true, 0, 1, \"Relancer la collecte\", 1},",
+                "        {\"2026-10\", \"CH06\", \"2026-11-05\", 1, \"2026-11-05\", \"À corriger\", \"Valorisés > total\", null, null, null, null, true, 1, 0, \"Corriger la déclaration\", 2},",
+                "        {\"2026-10\", \"CH07\", \"2026-11-05\", 1, \"2026-11-05\", \"À corriger\", \"Champ obligatoire absent\", null, null, null, null, true, 1, 0, \"Corriger la déclaration\", 2},",
+                "        {\"2026-10\", \"CH02\", \"2026-11-05\", 1, \"2026-11-03\", \"Exploitable\", null, 17000.0, 14000, 75000, 45000, true, 1, 0, \"Analyser le dépassement\", 3},",
+                "        {\"2026-10\", \"CH05\", \"2026-11-05\", 1, \"2026-11-06\", \"Exploitable\", null, 10000.0, 9000, 50000, 40000, true, 0, 1, \"Analyser le dépassement\", 3},",
+                "        {\"2026-10\", \"CH01\", \"2026-11-05\", 1, \"2026-11-02\", \"Exploitable\", null, 11000.0, 12000, 100000, 80000, true, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-10\", \"CH03\", \"2026-11-05\", 2, \"2026-11-03\", \"Exploitable\", null, 8000.0, 10000, 45000, 36000, true, 1, 0, \"Aucune action\", 4},",
+                "        {\"2026-10\", \"CH04\", \"2026-11-05\", 1, \"2026-11-05\", \"Exploitable\", null, 7000.0, 7000, 30000, 15000, true, 1, 0, \"Aucune action\", 4}",
+                "    }),",
+                "    Typée = Table.TransformColumnTypes(Source, {{\"Version retenue\", Int64.Type}, {\"Budget comparable kg\", Int64.Type}, {\"Déchets kg\", Int64.Type}, {\"Valorisés kg\", Int64.Type}, {\"Dépôt à temps\", Int64.Type}, {\"Retard\", Int64.Type}, {\"Priorité\", Int64.Type}})",
+                "in",
+                "    Typée"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Arrêté actif",
+            "expression": "SELECTEDVALUE('Arrêté'[Périmètre])",
+            "formatString": "",
+            "lineageTag": "c5a73bba-8740-52f8-ad43-1235f1241e0c"
+          },
+          {
+            "name": "Attendus",
+            "expression": "COALESCE(COUNTROWS('Suivi'), 0)",
+            "formatString": "0",
+            "lineageTag": "bbd7a2a3-91b5-558e-a364-f2e2a5508fa0"
+          },
+          {
+            "name": "Reçus",
+            "expression": "COALESCE(COUNT('Suivi'[Version retenue]), 0)",
+            "formatString": "0",
+            "lineageTag": "45e0776b-2664-50e0-a65f-1717f7a48379"
+          },
+          {
+            "name": "Exploitables",
+            "expression": "CALCULATE([Attendus], KEEPFILTERS('Suivi'[Statut] = \"Exploitable\"))",
+            "formatString": "0",
+            "lineageTag": "ef696216-2546-59d2-bd72-d3931ae15b03"
+          },
+          {
+            "name": "Dépôts à temps",
+            "expression": "COALESCE(SUM('Suivi'[Dépôt à temps]), 0)",
+            "formatString": "0",
+            "lineageTag": "7b910d8b-2b30-5819-998d-29df3ee971ce"
+          },
+          {
+            "name": "Taux exploitable",
+            "expression": "DIVIDE([Exploitables], [Attendus])",
+            "formatString": "0.0%",
+            "lineageTag": "1187bd01-7c50-5a87-9771-2719ee24df25"
+          },
+          {
+            "name": "CO₂e (t)",
+            "expression": "DIVIDE(SUM('Suivi'[CO2e kg]), 1000)",
+            "formatString": "0.0",
+            "lineageTag": "6904692d-32ad-5883-b1b7-867e4660c406"
+          },
+          {
+            "name": "Budget comparable (t)",
+            "expression": "DIVIDE(SUM('Suivi'[Budget comparable kg]), 1000)",
+            "formatString": "0.0",
+            "lineageTag": "a931cfca-654c-5faa-b227-57da16d18735"
+          },
+          {
+            "name": "Écart CO₂e (t)",
+            "expression": "IF(NOT ISBLANK([CO₂e (t)]), [CO₂e (t)] - [Budget comparable (t)])",
+            "formatString": "+0.0;-0.0;0.0",
+            "lineageTag": "903e10ca-99f9-5326-ab35-23747ba40592"
+          },
+          {
+            "name": "Taux de valorisation",
+            "expression": "DIVIDE(SUM('Suivi'[Valorisés kg]), SUM('Suivi'[Déchets kg]))",
+            "formatString": "0.0%",
+            "lineageTag": "4b7a070a-521e-554d-ba55-05e3e8a6bf86"
+          },
+          {
+            "name": "CO₂e du mois (t)",
+            "expression": "CALCULATE([CO₂e (t)], 'Suivi'[Mois de clôture] = TRUE())",
+            "formatString": "0.0",
+            "lineageTag": "ed3e48e6-aa43-5a0f-b005-7d08c14b5b08"
+          },
+          {
+            "name": "Budget du mois (t)",
+            "expression": "CALCULATE([Budget comparable (t)], 'Suivi'[Mois de clôture] = TRUE())",
+            "formatString": "0.0",
+            "lineageTag": "a902bfda-a596-5db0-837e-75e046ea8001"
+          },
+          {
+            "name": "Écart du mois (t)",
+            "expression": "CALCULATE([Écart CO₂e (t)], 'Suivi'[Mois de clôture] = TRUE())",
+            "formatString": "+0.0;-0.0;0.0",
+            "lineageTag": "660c44f5-75c6-5c4c-a6b1-c4becefac2cc"
+          },
+          {
+            "name": "Valorisation du mois",
+            "expression": "CALCULATE([Taux de valorisation], 'Suivi'[Mois de clôture] = TRUE())",
+            "formatString": "0.0%",
+            "lineageTag": "c1709f44-f46d-5f31-a2a5-fd3260bb156c"
+          }
+        ]
+      },
+      {
+        "name": "Versions",
+        "lineageTag": "95f74fdd-856c-5096-b3fe-0307a9174a9c",
+        "columns": [
+          {
+            "name": "Mois",
+            "dataType": "string",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none",
+            "lineageTag": "6d65de4e-575f-524b-9c5c-384bca26c821"
+          },
+          {
+            "name": "ID chantier",
+            "dataType": "string",
+            "sourceColumn": "ID chantier",
+            "summarizeBy": "none",
+            "lineageTag": "61e567b2-b8d2-5725-9c98-e4826b6d6f7e"
+          },
+          {
+            "name": "Version",
+            "dataType": "int64",
+            "sourceColumn": "Version",
+            "summarizeBy": "none",
+            "lineageTag": "2dc54ed0-a867-5f58-8739-fd5b7f10c37e"
+          },
+          {
+            "name": "Reçue le",
+            "dataType": "string",
+            "sourceColumn": "Reçue le",
+            "summarizeBy": "none",
+            "lineageTag": "40fcec34-a93f-5259-9021-c0eded6b3e34"
+          },
+          {
+            "name": "Anomalie",
+            "dataType": "string",
+            "sourceColumn": "Anomalie",
+            "summarizeBy": "none",
+            "lineageTag": "eb7035ce-1923-5b74-a10c-6b45a729a519"
+          },
+          {
+            "name": "CO2e kg",
+            "dataType": "double",
+            "sourceColumn": "CO2e kg",
+            "summarizeBy": "none",
+            "lineageTag": "e967536a-165f-546c-83de-b0ed86398066"
+          },
+          {
+            "name": "Statut",
+            "dataType": "string",
+            "sourceColumn": "Statut",
+            "summarizeBy": "none",
+            "lineageTag": "26064d43-c47f-50f2-89d9-417db9e035ec"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Versions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Mois\" = nullable text, #\"ID chantier\" = nullable text, #\"Version\" = nullable number, #\"Reçue le\" = nullable text, #\"Anomalie\" = nullable text, #\"CO2e kg\" = nullable number, #\"Statut\" = nullable text], {",
+                "        {\"2026-08\", \"CH01\", 1, \"2026-09-02\", null, 10400.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH02\", 1, \"2026-09-02\", null, 13250.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH03\", 1, \"2026-09-03\", null, 7700.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH04\", 1, \"2026-09-03\", null, 5900.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH05\", 1, \"2026-09-04\", null, 8950.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH06\", 1, \"2026-09-04\", null, 7050.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH07\", 1, \"2026-09-04\", null, 9150.0, \"Exploitable\"},",
+                "        {\"2026-08\", \"CH08\", 1, \"2026-09-05\", null, 8350.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH01\", 1, \"2026-10-02\", null, 10660.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH02\", 1, \"2026-10-03\", null, 14500.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH03\", 1, \"2026-10-03\", null, 8600.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH04\", 1, \"2026-10-04\", null, 6450.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH05\", 1, \"2026-10-04\", null, 9500.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH06\", 1, \"2026-10-04\", null, 7575.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH07\", 1, \"2026-10-05\", null, 9670.0, \"Exploitable\"},",
+                "        {\"2026-09\", \"CH08\", 1, \"2026-10-05\", null, 8635.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH01\", 1, \"2026-11-02\", null, 11000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH02\", 1, \"2026-11-03\", null, 17000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH03\", 2, \"2026-11-05\", null, 8000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH03\", 1, \"2026-11-03\", null, 9000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH04\", 1, \"2026-11-05\", null, 7000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH05\", 1, \"2026-11-06\", null, 10000.0, \"Exploitable\"},",
+                "        {\"2026-10\", \"CH06\", 1, \"2026-11-05\", \"Valorisés > total\", null, \"À corriger\"},",
+                "        {\"2026-10\", \"CH07\", 1, \"2026-11-05\", \"Champ obligatoire absent\", null, \"À corriger\"}",
+                "    }),",
+                "    Typée = Table.TransformColumnTypes(Source, {{\"Version\", Int64.Type}})",
+                "in",
+                "    Typée"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Arrêté",
+        "lineageTag": "7525ccd5-698b-5816-9fc5-f5e76962b6e2",
+        "columns": [
+          {
+            "name": "Périmètre",
+            "dataType": "string",
+            "sourceColumn": "Périmètre",
+            "summarizeBy": "none",
+            "lineageTag": "ecbd48dc-93db-5e12-a165-731fd44bf03d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Arrêté",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Périmètre\" = nullable text], {",
+                "        {\"2026-10 · 06/11/2026\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8eebfce0-f19b-5ac3-92b8-2f0f711d367e",
+        "fromTable": "Suivi",
+        "fromColumn": "ID chantier",
+        "toTable": "Chantiers",
+        "toColumn": "ID chantier"
+      },
+      {
+        "name": "6f9a7358-436f-53e9-88c8-31e9509dbb28",
+        "fromTable": "Suivi",
+        "fromColumn": "Mois",
+        "toTable": "Périodes",
+        "toColumn": "Mois"
+      },
+      {
+        "name": "025c433e-fb63-581f-9bc9-eba6faa71a50",
+        "fromTable": "Versions",
+        "fromColumn": "ID chantier",
+        "toTable": "Chantiers",
+        "toColumn": "ID chantier"
+      },
+      {
+        "name": "9a7134de-4326-54c1-9bcc-2710ce363068",
+        "fromTable": "Versions",
+        "fromColumn": "Mois",
+        "toTable": "Périodes",
+        "toColumn": "Mois"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Chantiers\", \"Périodes\", \"Suivi\", \"Versions\", \"Arrêté\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

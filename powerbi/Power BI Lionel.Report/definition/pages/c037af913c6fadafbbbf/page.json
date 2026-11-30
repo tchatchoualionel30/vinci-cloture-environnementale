@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "c037af913c6fadafbbbf",
+  "displayName": "Clôture",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F2F5EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter2461b2bc5436bfa92825",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Suivi"
+              }
+            },
+            "Property": "Mois de clôture"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true,
+        "isLockedInViewMode": true,
+        "howCreated": "User",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Suivi",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Mois de clôture"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "a1b88751a0b166cb3885",
+      "target": "81a505e64c965d4c03b9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a1b88751a0b166cb3885",
+      "target": "567c38d7bc660a73e9e2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1b88751a0b166cb3885",
+      "target": "eab3ac0014792b231ffc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1b88751a0b166cb3885",
+      "target": "1c1c4f27b9f3a473c77d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1b88751a0b166cb3885",
+      "target": "2a147d232feb8c1159e8",
+      "type": "NoFilter"
+    }
+  ]
+}

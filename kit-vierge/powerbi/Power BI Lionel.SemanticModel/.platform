@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Power BI Lionel"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "68c1a092-a462-4b3e-a233-a4a08ad2e6f7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Clôture chantiers",
+  "dataColors": [
+    "#24795F",
+    "#AD682B",
+    "#AA4753",
+    "#557E8C",
+    "#8D9574"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#173930",
+  "tableAccent": "#153C33",
+  "good": "#24795F",
+  "neutral": "#AD682B",
+  "bad": "#AA4753"
+}

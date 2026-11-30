@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Power BI Lionel"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43083098-70cb-47ca-85b1-77b3c5fb09e1"
+  }
+}
